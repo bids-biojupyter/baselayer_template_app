@@ -1,6 +1,7 @@
 import tornado.web
 
 from baselayer.app import model_util, models
+from baselayer.app.handlers import MainPageHandler
 
 from .handlers.example_computation import ExampleComputationHandler
 from .handlers.push_notification import PushNotificationHandler
@@ -36,6 +37,8 @@ def make_app(cfg, baselayer_handlers, baselayer_settings, process=None, env=None
         #    (r'/some_url(/.*)?', MyTornadoHandler),
         (r"/example_compute", ExampleComputationHandler),
         (r"/push_notification", PushNotificationHandler),
+        # Pages: the same index.html; static/js/pages.ts picks what to show.
+        (r"/structure", MainPageHandler),
     ]
 
     settings = baselayer_settings
