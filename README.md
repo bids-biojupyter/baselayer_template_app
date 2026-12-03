@@ -31,6 +31,16 @@ You should now be able to navigate to `http://localhost:5000`.
 
 Run `make help` for descriptions of other Make targets.
 
+## Protein structure viewer
+
+The page at `/structure` (or `/structure?accession=P01116` for a given protein) is a 3Dmol.js viewer that shows the AlphaFold model for a UniProt
+accession, coloured by model confidence. The code is in
+`static/js/components/StructureViewer.tsx` and `static/js/alphafold.ts`.
+To add another page, add a route in `template_app/app_server.py` and a case in `static/js/pages.ts`.
+
+The browser downloads models directly from AlphaFold DB: nothing is cached, the model
+version is whatever AlphaFold DB serves that day, and that service sees which proteins are viewed.
+
 ## Documentation
 
 Please refer to http://cesium-ml.org/baselayer/

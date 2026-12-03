@@ -1,3 +1,9 @@
+# Use the Node already on PATH for Node hooks (prettier). Without this,
+# pre-commit seems to ignore a Node installed under the home directory (nvm, fnm) and
+# has nodeenv download the newest release, which fails on prerelease versions.
+default_language_version:
+  node: system
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: 3e8a8703264a2f4a69428a0aa4dcb512790b2c8c # v6.0.0
