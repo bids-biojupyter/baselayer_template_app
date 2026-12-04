@@ -1,0 +1,39 @@
+/* 3Dmol draws nothing unless its element is positioned and has a real size. */
+.viewer {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 24rem);
+  margin-top: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* main.css sizes text inputs for a two-digit number; an accession is longer.
+   The doubled class outranks its input[type="text"] rule. */
+.accession.accession {
+  width: 9em;
+}
+
+.status {
+  color: var(--muted);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-right: 0.3rem;
+  vertical-align: -1px;
+}

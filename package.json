@@ -9,6 +9,7 @@
   },
   "type": "module",
   "dependencies": {
+    "3dmol": "2.5.5",
     "@reduxjs/toolkit": "2.13.0",
     "check-dependencies": "2.0.0",
     "prop-types": "15.8.1",

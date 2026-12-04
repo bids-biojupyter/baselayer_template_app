@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 
@@ -9,15 +9,43 @@ import "../../css/main.css";
 
 import * as Action from "../actions";
 import { setupMessageHandlers } from "../customMessageHandler";
+import { locate, type Page, STRUCTURE_SEGMENT } from "../pages";
 import { store } from "../store";
 
 import Examples from "./Examples";
 import PoweredByBaselayer from "./PoweredByBaselayer";
 import Profile from "./Profile";
 
+// 3Dmol.js is large, so it is fetched as its own chunk, only on its page.
+const StructureViewer = lazy(() => import("./StructureViewer"));
+
 const messageHandler = setupMessageHandlers(store);
 
-function MainContent({ root }: { root: string }) {
+function PageLinks({ base, page }: { base: string; page: Page }) {
+  return (
+    <nav className="app-nav">
+      <a aria-current={page === "examples" ? "page" : undefined} href={base}>
+        Examples
+      </a>
+      <a
+        aria-current={page === "structure" ? "page" : undefined}
+        href={`${base}${STRUCTURE_SEGMENT}`}
+      >
+        Protein structure
+      </a>
+    </nav>
+  );
+}
+
+interface MainContentProps {
+  /** Host and base path of the app, e.g. "localhost:5000/". */
+  root: string;
+  /** Base path of the app, e.g. "/". */
+  base: string;
+  page: Page;
+}
+
+function MainContent({ root, base, page }: MainContentProps) {
   useEffect(() => {
     store.dispatch(Action.hydrate());
   }, []);
@@ -25,7 +53,8 @@ function MainContent({ root }: { root: string }) {
   return (
     <>
       <header className="app-header">
-        <h1>Baselayer Template Application</h1>
+        <h1>CXT Discovery: Protein Explorer Application</h1>
+        <PageLinks base={base} page={page} />
         <div className="app-status">
           <div>
             WebSocket
@@ -45,7 +74,15 @@ function MainContent({ root }: { root: string }) {
       <Notifications />
 
       <main>
-        <Examples />
+        {page === "structure" ? (
+          <Suspense
+            fallback={<section className="card">Loading the viewer…</section>}
+          >
+            <StructureViewer />
+          </Suspense>
+        ) : (
+          <Examples />
+        )}
       </main>
 
       <footer className="app-footer">
@@ -59,9 +96,10 @@ const container = document.getElementById("content");
 if (!container) {
   throw new Error('static/index.html has no element with id "content"');
 }
+const { base, page } = locate(window.location.pathname);
 const content = ReactDOM.createRoot(container);
 content.render(
   <Provider store={store}>
-    <MainContent root={window.location.host + window.location.pathname} />
+    <MainContent base={base} page={page} root={window.location.host + base} />
   </Provider>,
 );
